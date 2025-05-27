@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Ma Présentation</title>
+</head>
+<body>
+  <div class="rectanglehaut"></div>
+
+  <div class="rectanglemilieu">
+   
+    <div class="texte1">
+      <h1>RAULET KYLIAN</h1>
+      <p>Développeur en devenir, passionné par l'informatique</p>
+    </div>
+
+   
+    <div class="contact-container">
+      <h2>Me contacter</h2>
+
+      <div class="contact-item">
+        <span class="contact-icon">📱</span>
+        <span>07 88 08 75 23</span>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <span>rauletkylian8@gmail.com</span>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">🗺️</span>
+        <span>1 rue de l'orme, 55 000 Seigneulles</span>
+      </div>
+
+      <div class="linkedin-button-container">
+        <a href="https://www.linkedin.com/in/kylian-raulet-70743a366/" target="_blank" class="linkedin-button">
+          <img src="link.png" alt="LinkedIn" />
+          Mon profil LinkedIn
+        </a>
+      </div>
+    </div>
+
+   
+    <div class="rectanglededant">
+  
+  <button class="fleche flechegauche"></button>
+
+  <div class="parentslide">
+    <div class="diapo diapo1 active">
+      <div class="diaporectangle1">
+        <h3>Moi</h3>
+        <p>Je m’appelle Raulet Kylian et j’apprends l’informatique depuis
+maintenant presque deux ans. Au fil du temps, j’ai acquis des
+bases dans plusieurs domaines, notamment le développement
+web ainsi que d'autre domaine en général. <br>Je m’intéresse également à d’autres aspects de
+l’informatique et je suis toujours curieux d’en apprendre
+davantage. <br>Sinon en dehors de l'informatique je fais du sport, notamment de la musculation
+et de la course à pied
+
+</p>
+      </div>
+    </div>
+
+    <div class="diapo">
+      <div class="diaporectangle2">
+        <h3>Mes Compétences</h3>
+        <p>Développement web</p>
+        <p>Language C++ / micropython / SQL</p>
+        <p>Infrastructures réseau</p>
+        <br>
+        <h3>Mes Qualitées</h3>
+        <p>Créativité</p>
+        <p>Capacité d'adaptation</p>
+        <p>Autonome</p>
+        <p>Sociable</p>
+      </div>
+    </div>
+
+    <div class="diapo">
+      <div class="diaporectangle3">
+        <h3>Mes formations</h3>
+        <p>2022/2023 BAC général spécialité mathématiques / physique-chimie</p>
+        <br><br>
+        <h4>En cours</h4>
+        <p>2023/2025 BTS CIEL option A informatique et réseau</p>
+      </div>
+    </div>
+
+
+    <div class="diapo">
+      <div class="diaporectangle4">
+        <h3>Mon expérience</h3>
+        <p>Stage de 6 semaines au GRETA de Verdun et Bar-Le-Duc</p>
+        <p>Controle à distance d'un robot en C++</p>
+        <p>Projet de BTS, mesurer la qualité de l'air + interface web</p>
+        <p>Projet de BTS, cartographie d'une chambre climatique avec la technologie Lorawan</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="fleche flechedroite"></button>
+
+</div>
+
+
+  </div>
+
+  <div class="rectanglebas"></div>
+
+
+
+<script>
+const slides = document.querySelectorAll('.parentslide .diapo');
+const btnGauche = document.querySelector('.flechegauche');
+const btnDroite = document.querySelector('.flechedroite');
+let index = 0;
+let isAnimating = false;
+
+function showSlide(nouvelIndex, direction) {
+  index = (nouvelIndex + slides.length) % slides.length;
+  const newSlide = slides[index];
+
+  newSlide.classList.add('active');
+  if (direction === 'left') {
+    newSlide.classList.add('slide-in-left');
+  } else if (direction === 'right') {
+    newSlide.classList.add('slide-in-right');
+  }
+
+  newSlide.addEventListener('animationend', () => {
+    newSlide.classList.remove('slide-in-left', 'slide-in-right');
+    isAnimating = false; // Débloque après animation
+  }, { once: true });
+}
+
+// FLECHE GAUCHE - l'ancienne slide part à DROITE et la nouvelle arrive de la GAUCHE
+btnGauche.addEventListener('click', () => {
+  if (isAnimating) return;
+  isAnimating = true;
+
+  const currentSlide = slides[index];
+  currentSlide.classList.add('slide-out-right'); // avant : slide-out-left
+
+  currentSlide.addEventListener('animationend', () => {
+    currentSlide.classList.remove('slide-out-right', 'active');
+    showSlide(index - 1, 'left'); // avant : 'right'
+  }, { once: true });
+});
+
+// FLECHE DROITE - l'ancienne slide part à GAUCHE et la nouvelle arrive de la DROITE
+btnDroite.addEventListener('click', () => {
+  if (isAnimating) return;
+  isAnimating = true;
+
+  const currentSlide = slides[index];
+  currentSlide.classList.add('slide-out-left'); // avant : slide-out-right
+
+  currentSlide.addEventListener('animationend', () => {
+    currentSlide.classList.remove('slide-out-left', 'active');
+    showSlide(index + 1, 'right'); // avant : 'left'
+  }, { once: true });
+});
+</script>
+
+
+
+
+</body>
+
+</html>

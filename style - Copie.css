@@ -1,0 +1,403 @@
+* {
+  box-sizing: border-box;
+}
+
+
+
+
+
+body {
+    background-image: url(natureee.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    }
+
+.rectanglehaut {
+    width: 75vw;
+    height: 6vh;
+    background: rgba(56, 115, 145, 0.3);   
+    backdrop-filter: blur(1px);             
+    border-radius: 50px;
+    margin-top: 2vh;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); 
+    border: 1px solid rgba(255, 255, 255, 0.05);
+     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+
+.rectanglemilieu {
+    position: relative;
+    width: 75vw;
+    height: 75vh;
+    background: rgba(6, 68, 85, 0.15);  
+    backdrop-filter: blur(25px);             
+    border-radius: 50px;
+    margin-top: 3vh;
+    border: none;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+    
+}
+
+
+.rectanglebas {
+    width: 75vw;
+    height: 6vh;
+    background: rgba(214, 220, 223, 0.3);   
+    backdrop-filter: blur(1px);             
+    -webkit-backdrop-filter: blur(6px);      
+    border-radius: 50px;
+    margin-top: 2vh;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+
+.rectanglededant {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 40vw;     
+    height: 100%;   
+    background: rgba(255, 255, 255, 0.3);  
+    backdrop-filter: blur(10px);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+   
+    
+    
+    
+}
+
+.rectanglededant p {
+    margin-top: 10vh;
+}
+
+.parentslide > div {
+   display: none;
+}
+
+.parentslide > div.active {
+  display: block;         
+}
+
+.parentslide {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding-left: 40px;   
+    padding-right: 40px;  
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: transform 0.8s ease;
+   transform-style: preserve-3d;
+   margin-top: 8vh;
+  
+  height: 100%; /* occupe toute la hauteur disponible */
+  width: 100%;
+}
+
+
+.fleche {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 70px;
+  height: 150px;
+  background: rgba(0,0,0,0.1);
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fleche:hover {
+    background: rgba(0,0,0,0.2);
+}
+
+.flechedroite {
+    right: 0px;  
+    border-top-left-radius:  100px;
+    border-bottom-left-radius:  100px; 
+}
+
+.flechegauche {
+    left: 0px;
+    border-top-right-radius: 100px;
+    border-bottom-right-radius: 100px;
+}
+
+
+
+.flechedroite::before {
+    content: '>'; 
+    font-size: 1.5rem;
+     opacity: 0.5;
+}
+
+.flechegauche::before {
+    content: '<';
+    font-size: 1.5rem;
+     opacity: 0.5;
+}
+
+
+
+.texte1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 35vw;
+    height: 15vh;
+    background: linear-gradient(
+  to bottom,
+  rgba(76, 123, 146, 0.15) 0%,
+  rgba(6, 68, 85, 0.15) 100%
+);
+
+    backdrop-filter: blur(6px);
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 2vw;
+    padding-top: 1vh;
+
+}
+
+
+.texte1 h1 {
+    color: rgb(241, 237, 237);
+    font-style: italic;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 0.2rem;
+}
+
+.texte1 p {
+    color: white;
+    font-style: italic;
+    font-family:'Caveat', cursive;
+  
+}
+
+
+.contact-container {
+  margin-top: 20vh; 
+  padding-left: 2vw;
+  color: white;
+}
+
+.contact-container h2 {
+  margin-bottom: 1vh;
+  font-family: 'Segoe UI', sans-serif;
+  font-style: italic;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1vh;
+  font-size: 1.1em;
+}
+
+.contact-icon {
+  margin-right: 0.5vw;
+  font-size: 1.4em;
+}
+
+
+.linkedin-button-container {
+  margin-top: 10vh;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.linkedin-button {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  color: white;
+  text-decoration: none;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  height: 48px;
+  padding-right: 10px;
+}
+
+.linkedin-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.linkedin-button img {
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-top-left-radius: 30px;   
+  border-bottom-left-radius: 30px; 
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  background: white; 
+  padding: 4px;
+  margin-right: 8px;
+  margin-left: 0; 
+}
+
+
+.diaporectangle1,
+.diaporectangle2,
+.diaporectangle3,
+.diaporectangle4 {
+  margin: auto auto;
+  width: 75%;
+  background: rgba(143, 136, 136, 0.2); /* change les couleurs selon .2/.3/.4 */
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+  padding: 2rem;
+  color: #333;
+  overflow-y: auto;
+  z-index: 0;
+  height: 60vh;
+  line-height: 1.5;
+}
+
+.diapo p::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: rgb(0, 0, 0); /* couleur du rond */
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Supprime les puces pour .diapo1 uniquement */
+.diapo1 p::before {
+  content: none;
+}
+
+/* Espace avant le premier <p> dans .diaporectangle2 */
+.diaporectangle2 p:first-of-type {
+  margin-top: 2rem; /* ajuste la valeur comme tu veux */
+}
+
+/* Espace avant le premier <p> après le <h4> */
+.diaporectangle2 h3 + p {
+  margin-top: 2rem; /* ajuste aussi cette valeur */
+}
+
+.diaporectangle2 p {
+  margin-top: 1rem; /* espace vertical entre les paragraphes */
+  margin-bottom: 0; /* supprimer espace sous chaque p */
+}
+
+.diaporectangle3 p:first-of-type {
+  margin-top: 2rem; /* réduit l'espace au-dessus du 1er <p> */
+}
+
+.diaporectangle3 h4 + p {
+  margin-top: 2rem; /* ajuste selon le rendu que tu veux */
+}
+
+.diaporectangle4 p:first-of-type {
+  margin-top: 2rem; /* ou la valeur qui te convient */
+}
+
+.diaporectangle4 p {
+  margin-top: 1rem; /* espace vertical entre les paragraphes */
+  margin-bottom: 0; /* supprimer espace sous chaque p */
+}
+
+
+
+
+@keyframes slideOutLeft {
+  0% {
+    transform: translateX(0);
+
+  }
+  100% {
+    transform: translateX(-100%);
+
+  }
+}
+
+.slide-out-left {
+  animation: slideOutLeft 0.5s forwards;
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes slideOutRight {
+  0% {
+    transform: translateX(0);
+
+  }
+  100% {
+    transform: translateX(100%);
+
+  }
+}
+
+.slide-out-right {
+  animation: slideOutRight 0.5s forwards;
+  position: relative;
+  z-index: 10;
+}
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(50%);
+
+  }
+  100% {
+    transform: translateX(0);
+ 
+  }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-50%);
+
+  }
+  100% {
+    transform: translateX(0);
+
+  }
+}
+
+.slide-in-right {
+  animation: slideInFromRight 0.5s forwards;
+  position: relative;
+  z-index: 5;
+}
+
+.slide-in-left {
+  animation: slideInFromLeft 0.5s forwards;
+  position: relative;
+  z-index: 5;
+}
