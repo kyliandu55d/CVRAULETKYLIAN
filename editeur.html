@@ -52,8 +52,14 @@
   iframe { flex: 1; border: none; background: #fff; width: 100%; }
   #status { font-size: .8rem; color: #a6e3a1; }
   @media (max-width: 800px) {
+    body { height: auto; min-height: 100vh; }
     main { flex-direction: column; }
+    .panel { min-height: 55vh; }
     .divider { display: none; }
+    header h1 { width: 100%; }
+    button, label.btn { padding: .6rem .8rem; font-size: .9rem; }
+    textarea { font-size: 16px; }
+    .lines { font-size: 16px; }
   }
 </style>
 </head>
@@ -64,6 +70,7 @@
   <button class="primary" id="run">▶ Exécuter</button>
   <button id="save">💾 Sauvegarder</button>
   <button id="download">⬇ Télécharger</button>
+  <button id="copy">📋 Copier</button>
   <label class="btn">📂 Ouvrir<input type="file" id="open" accept=".html,.htm" hidden></label>
   <button id="reset">↺ Réinitialiser</button>
   <span id="status"></span>
@@ -124,7 +131,8 @@ const status = document.getElementById('status');
 let current = 'html', timer;
 
 // Chargement
-const saved = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULT;
+let saved = DEFAULT;
+try { saved = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULT; } catch (e) {}
 for (const k in ed) ed[k].value = saved[k] ?? '';
 
 function build() {
@@ -151,7 +159,9 @@ function updateLines() {
   lines.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
   lines.scrollTop = ed[current].scrollTop;
 }
-function save() { localStorage.setItem(KEY, JSON.stringify({ html: html.value, css: css.value, js: js.value })); }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ html: html.value, css: css.value, js: js.value })); } catch (e) {}
+}
 
 // Onglets
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
@@ -209,8 +219,16 @@ for (const k in ed) {
 // Boutons
 document.getElementById('run').onclick = run;
 document.getElementById('save').onclick = () => { save(); flash('Sauvegardé ✔'); };
-document.getElementById('reset').onclick = () => {
-  if (!confirm('Remettre le code par défaut ? Ton travail sera perdu.')) return;
+// Confirmation en deux clics (confirm() n'est pas toujours autorisé)
+const resetBtn = document.getElementById('reset');
+let resetArmed = false;
+resetBtn.onclick = () => {
+  if (!resetArmed) {
+    resetArmed = true; resetBtn.textContent = '⚠ Confirmer ?';
+    setTimeout(() => { resetArmed = false; resetBtn.textContent = '↺ Réinitialiser'; }, 3000);
+    return;
+  }
+  resetArmed = false; resetBtn.textContent = '↺ Réinitialiser';
   for (const k in ed) ed[k].value = DEFAULT[k];
   save(); updateLines(); run();
 };
@@ -220,6 +238,10 @@ document.getElementById('download').onclick = () => {
   a.download = 'ma-page.html';
   a.click();
   URL.revokeObjectURL(a.href);
+};
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(build()); flash('Code copié ✔'); }
+  catch (e) { flash('Copie impossible'); }
 };
 document.getElementById('open').onchange = async e => {
   const file = e.target.files[0];
